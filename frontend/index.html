@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eventora | Discover. Connect. Experience.</title>
+  <!-- Google Fonts - Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" id="nav-logo-btn">
+        <span class="logo-accent">E</span>ventora
+      </a>
+      <nav class="nav-links">
+        <a href="#" class="nav-link active" id="nav-home">Explore</a>
+        <a href="#" class="nav-link" id="nav-host" style="display:none;">Host an Event</a>
+        <a href="#" class="nav-link" id="nav-dashboard" style="display:none;">My Dashboard</a>
+        <a href="#" class="nav-link" id="nav-admin" style="display:none;">Admin Control</a>
+      </nav>
+      <div class="nav-auth" id="nav-auth-section">
+        <a href="#" class="btn btn-secondary btn-sm" id="nav-login-btn">Sign In</a>
+        <a href="#" class="btn btn-primary btn-sm" id="nav-register-btn">Create Account</a>
+      </div>
+      <div class="nav-user" id="nav-user-section" style="display:none;">
+        <span class="user-greeting" id="user-greeting">Hello, User</span>
+        <button class="btn btn-outline btn-sm" id="logout-btn">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main id="app-main-content">
+
+    <!-- 1. EXPLORE / LANDING PAGE VIEW -->
+    <section id="view-explore" class="app-view active">
+      <!-- HERO SECTION -->
+      <div class="hero">
+        <div class="hero-content">
+          <span class="hero-badge">Discover. Connect. Experience.</span>
+          <h1>Your Portal to Extraordinary Experiences</h1>
+          <p>Find, register for, and manage professional events across tech, design, community, and arts. Host your own with real capacity controls.</p>
+        </div>
+      </div>
+
+      <!-- SEARCH & FILTER BAR -->
+      <div class="search-section">
+        <div class="search-card">
+          <form id="search-filter-form" class="search-form">
+            <div class="form-group-search">
+              <label for="search-keyword">Keyword</label>
+              <input type="text" id="search-keyword" placeholder="Search event title...">
+            </div>
+            <div class="form-group-search">
+              <label for="search-category">Category</label>
+              <select id="search-category">
+                <option value="">All Categories</option>
+                <option value="Technology">Technology</option>
+                <option value="Music">Music</option>
+                <option value="Business">Business</option>
+                <option value="Arts & Culture">Arts & Culture</option>
+                <option value="Sports">Sports</option>
+                <option value="Education">Education</option>
+                <option value="Food">Food</option>
+                <option value="Community">Community</option>
+              </select>
+            </div>
+            <div class="form-group-search">
+              <label for="search-location">Location</label>
+              <input type="text" id="search-location" placeholder="e.g. San Francisco, Online">
+            </div>
+            <div class="form-group-search">
+              <label for="search-date">Date</label>
+              <input type="date" id="search-date">
+            </div>
+            <button type="submit" class="btn btn-primary search-btn">Search Events</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- CATEGORY CHIPS STRIP -->
+      <div class="category-strip-container">
+        <h3>Browse by Category</h3>
+        <div class="category-chips" id="category-chips-list">
+          <button class="chip active" data-category="">All</button>
+          <button class="chip" data-category="Technology">Technology</button>
+          <button class="chip" data-category="Music">Music</button>
+          <button class="chip" data-category="Business">Business</button>
+          <button class="chip" data-category="Arts & Culture">Arts & Culture</button>
+          <button class="chip" data-category="Sports">Sports</button>
+          <button class="chip" data-category="Education">Education</button>
+          <button class="chip" data-category="Food">Food</button>
+          <button class="chip" data-category="Community">Community</button>
+        </div>
+      </div>
+
+      <!-- EVENT LISTINGS -->
+      <div class="events-listing-section">
+        <div class="section-header">
+          <h2>Upcoming Approved Events</h2>
+          <span class="results-count" id="results-count-badge">Loading events...</span>
+        </div>
+        <div class="events-grid" id="events-grid-container">
+          <!-- Dynamically populated event cards -->
+          <div class="loading-spinner">Loading Eventora experiences...</div>
+        </div>
+      </div>
+
+      <!-- PROMOTIONAL ORGANIZER SECTION -->
+      <div class="organizer-promo-banner">
+        <div class="promo-content">
+          <h2>Organizing an Event?</h2>
+          <p>Create account as an Organizer, draft your event proposal, track approvals, and manage live ticket registrations with strict seat boundaries.</p>
+          <button class="btn btn-primary" id="promo-host-btn">Get Started as Organizer</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LOGIN / SIGN IN VIEW -->
+    <section id="view-auth" class="app-view">
+      <div class="auth-wrapper">
+        <div class="auth-card">
+          <div class="auth-header">
+            <h2>Welcome to Eventora</h2>
+            <p id="auth-subtitle">Sign in to book tickets and explore dashboards.</p>
+          </div>
+          
+          <!-- AUTH TOGGLE TABS -->
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-login">Sign In</button>
+            <button class="auth-tab" id="tab-register">Register</button>
+          </div>
+
+          <!-- LOGIN FORM -->
+          <form id="login-form" class="auth-form active">
+            <div class="form-group">
+              <label for="login-email">Email Address</label>
+              <input type="email" id="login-email" required placeholder="name@domain.com">
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+          </form>
+
+          <!-- REGISTER FORM -->
+          <form id="register-form" class="auth-form">
+            <div class="form-group">
+              <label for="register-name">Full Name</label>
+              <input type="text" id="register-name" required placeholder="Alice Johnson">
+            </div>
+            <div class="form-group">
+              <label for="register-email">Email Address</label>
+              <input type="email" id="register-email" required placeholder="alice@gmail.com">
+            </div>
+            <div class="form-group">
+              <label for="register-password">Password (min 6 chars)</label>
+              <input type="password" id="register-password" required placeholder="••••••••">
+            </div>
+            <div class="form-group">
+              <label for="register-role">Account Type</label>
+              <select id="register-role" required>
+                <option value="Attendee">Attendee / User</option>
+                <option value="Organizer">Event Organizer</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ATTENDEE / USER DASHBOARD VIEW -->
+    <section id="view-dashboard-attendee" class="app-view">
+      <div class="dashboard-header">
+        <div>
+          <h1>Attendee Dashboard</h1>
+          <p>Track your reservations, cancel tickets, and update your personal information.</p>
+        </div>
+      </div>
+
+      <div class="dashboard-layout">
+        <!-- Sidebar profile edit -->
+        <div class="dashboard-sidebar">
+          <div class="profile-card">
+            <h3>My Profile</h3>
+            <form id="profile-update-form">
+              <div class="form-group">
+                <label for="profile-name">Full Name</label>
+                <input type="text" id="profile-name" required>
+              </div>
+              <div class="form-group">
+                <label for="profile-email">Email Address</label>
+                <input type="email" id="profile-email" required>
+              </div>
+              <div class="form-group">
+                <label>Account Role</label>
+                <input type="text" id="profile-role" disabled class="disabled-input">
+              </div>
+              <button type="submit" class="btn btn-secondary btn-block">Update Profile</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Main content: registrations -->
+        <div class="dashboard-main">
+          <div class="section-title-wrap">
+            <h2>My Registered Events</h2>
+            <span class="badge badge-teal" id="attendee-reg-count">0 Tickets</span>
+          </div>
+          
+          <div class="registrations-list" id="attendee-registrations-grid">
+            <!-- Dynamically populated ticket items -->
+            <div class="empty-state">
+              <p>You haven't registered for any events yet.</p>
+              <button class="btn btn-primary btn-sm" id="btn-browse-empty">Browse Upcoming Events</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ORGANIZER DASHBOARD VIEW -->
+    <section id="view-dashboard-organizer" class="app-view">
+      <div class="dashboard-header">
+        <div>
+          <h1>Organizer Workspace</h1>
+          <p>Publish events, manage listings, and audit participant registers.</p>
+        </div>
+      </div>
+
+      <!-- ORGANIZER STATISTICS -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-title">Total Events</span>
+          <span class="stat-val" id="org-stat-total">0</span>
+        </div>
+        <div class="stat-card border-orange">
+          <span class="stat-title">Pending Approval</span>
+          <span class="stat-val coral-text" id="org-stat-pending">0</span>
+        </div>
+        <div class="stat-card border-teal">
+          <span class="stat-title">Approved Events</span>
+          <span class="stat-val teal-text" id="org-stat-approved">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-title">Total Registrations</span>
+          <span class="stat-val" id="org-stat-registrations">0</span>
+        </div>
+      </div>
+
+      <!-- WORKSPACE TABS -->
+      <div class="workspace-tabs">
+        <button class="work-tab active" data-target="org-section-my-events">My Events</button>
+        <button class="work-tab" data-target="org-section-create-event">Create Event</button>
+      </div>
+
+      <!-- SECTION: MY EVENTS -->
+      <div id="org-section-my-events" class="work-content active">
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Event Title</th>
+                <th>Category</th>
+                <th>Date & Time</th>
+                <th>Location</th>
+                <th>Capacity Status</th>
+                <th>Approval Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="org-events-tbody">
+              <!-- Dynamically loaded events -->
+              <tr>
+                <td colspan="7" class="table-empty">Loading your events...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SECTION: CREATE EVENT -->
+      <div id="org-section-create-event" class="work-content">
+        <div class="form-container-card">
+          <h2>Create New Event Listing</h2>
+          <p class="form-desc">Complete the fields below. Once submitted, your event will enter the Admin review pipeline before appearing on the public explorer.</p>
+          
+          <form id="create-event-form" class="event-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="event-title">Event Title</label>
+                <input type="text" id="event-title" required placeholder="e.g. AI & Engineering Roundtable">
+              </div>
+              <div class="form-group">
+                <label for="event-category">Category</label>
+                <select id="event-category" required>
+                  <option value="" disabled selected>Select Category</option>
+                  <option value="Technology">Technology</option>
+                  <option value="Music">Music</option>
+                  <option value="Business">Business</option>
+                  <option value="Arts & Culture">Arts & Culture</option>
+                  <option value="Sports">Sports</option>
+                  <option value="Education">Education</option>
+                  <option value="Food">Food</option>
+                  <option value="Community">Community</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label for="event-date">Date</label>
+                <input type="date" id="event-date" required>
+              </div>
+              <div class="form-group">
+                <label for="event-time">Time</label>
+                <input type="time" id="event-time" required>
+              </div>
+              <div class="form-group">
+                <label for="event-capacity">Total Capacity (Seats)</label>
+                <input type="number" id="event-capacity" min="1" required placeholder="e.g. 50">
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="event-location">City / Location</label>
+                <input type="text" id="event-location" required placeholder="e.g. San Francisco (or Online)">
+              </div>
+              <div class="form-group">
+                <label for="event-venue">Venue / Access Info</label>
+                <input type="text" id="event-venue" required placeholder="e.g. 101 Market St, Hall 4 (or Zoom link)">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="event-image">Optional Image URL</label>
+              <input type="url" id="event-image" placeholder="https://images.unsplash.com/... (leave blank for colorful fallback gradient)">
+            </div>
+
+            <div class="form-group">
+              <label for="event-description">Event Description</label>
+              <textarea id="event-description" required rows="5" placeholder="Detail the event agenda, topics, speakers, and instructions for attendees..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Submit Event for Review</button>
+              <button type="reset" class="btn btn-outline">Clear Fields</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ADMIN CONTROL CENTER VIEW -->
+    <section id="view-dashboard-admin" class="app-view">
+      <div class="dashboard-header">
+        <div>
+          <h1>Admin Control Center</h1>
+          <p>Review event submissions, view user directories, and monitor platform activity.</p>
+        </div>
+      </div>
+
+      <!-- PLATFORM WIDE STATISTICS -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-title">Platform Users</span>
+          <span class="stat-val" id="admin-stat-users">0</span>
+        </div>
+        <div class="stat-card border-orange">
+          <span class="stat-title">Pending Approvals</span>
+          <span class="stat-val coral-text" id="admin-stat-pending">0</span>
+        </div>
+        <div class="stat-card border-teal">
+          <span class="stat-title">Approved Events</span>
+          <span class="stat-val teal-text" id="admin-stat-approved">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-title">Registrations Booked</span>
+          <span class="stat-val" id="admin-stat-registrations">0</span>
+        </div>
+      </div>
+
+      <!-- ADMIN TABS -->
+      <div class="workspace-tabs">
+        <button class="admin-tab active" data-target="admin-section-approvals">Pending Approvals</button>
+        <button class="admin-tab" data-target="admin-section-users">Users Directory</button>
+        <button class="admin-tab" data-target="admin-section-events">All Events Manager</button>
+      </div>
+
+      <!-- ADMIN SECTION: PENDING APPROVALS -->
+      <div id="admin-section-approvals" class="admin-content active">
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Event Title</th>
+                <th>Organizer</th>
+                <th>Category</th>
+                <th>Date & Venue</th>
+                <th>Capacity</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-pending-tbody">
+              <tr>
+                <td colspan="6" class="table-empty">Loading pending reviews...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMIN SECTION: USERS DIRECTORY -->
+      <div id="admin-section-users" class="admin-content">
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>Name</th>
+                <th>Email Address</th>
+                <th>Role</th>
+                <th>Registered Date</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-tbody">
+              <tr>
+                <td colspan="5" class="table-empty">Loading users list...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMIN SECTION: ALL EVENTS MANAGER -->
+      <div id="admin-section-events" class="admin-content">
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-events-tbody">
+              <tr>
+                <td colspan="6" class="table-empty">Loading platform events...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- EVENT DETAILS MODAL -->
+  <div class="modal-overlay" id="event-details-modal" style="display:none;">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="modal-close-btn">&times;</button>
+      <div class="modal-image-placeholder" id="modal-image-banner">
+        <!-- Colored dynamic category background -->
+        <span class="modal-category-chip" id="modal-category">Category</span>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Date & Time</span>
+            <span class="meta-val" id="modal-date-time">Sept 15, 2026 at 09:00 AM</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Location / Venue</span>
+            <span class="meta-val" id="modal-location-venue">San Francisco, Moscone Center</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Organizer</span>
+            <span class="meta-val" id="modal-organizer">Sarah Jenkins</span>
+          </div>
+        </div>
+
+        <h2 class="modal-title" id="modal-title">Event Title Here</h2>
+        
+        <div class="modal-description" id="modal-description">
+          Detailed event description goes here.
+        </div>
+
+        <div class="modal-footer-reg">
+          <div class="capacity-progress-container">
+            <div class="capacity-stats">
+              <span class="spots-registered" id="modal-spots-count">0 / 0 registered</span>
+              <span class="spots-left-label" id="modal-spots-left">0 spots left</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="modal-progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div class="modal-action-btn-wrap" id="modal-action-wrapper">
+            <!-- Register or Cancel buttons injected here dynamically -->
+            <button class="btn btn-primary" id="modal-action-btn">Register for Event</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARTICIPANTS LIST MODAL (FOR ORGANIZERS / ADMINS) -->
+  <div class="modal-overlay" id="participants-modal" style="display:none;">
+    <div class="modal-card modal-card-md">
+      <button class="modal-close-btn" id="participants-close-btn">&times;</button>
+      <div class="modal-body">
+        <h2 class="modal-title" id="participants-event-title">Event Participants</h2>
+        <p class="modal-subtitle" id="participants-event-capacity">Registered: 0 / 0</p>
+        
+        <div class="table-container" style="max-height: 350px; overflow-y: auto; margin-top: 20px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Attendee Name</th>
+                <th>Email Address</th>
+                <th>Registration Date</th>
+              </tr>
+            </thead>
+            <tbody id="participants-tbody">
+              <!-- Dynamically populated rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION DIALOG -->
+  <div class="modal-overlay confirm-overlay" id="confirm-modal" style="display:none; z-index: 1100;">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-body confirm-body">
+        <h3 id="confirm-title">Are you sure?</h3>
+        <p id="confirm-message">This action cannot be undone.</p>
+        <div class="confirm-actions">
+          <button class="btn btn-outline" id="confirm-cancel-btn">No, Go Back</button>
+          <button class="btn btn-primary" id="confirm-yes-btn">Yes, Proceed</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFESSIONAL FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="logo-text"><span class="logo-accent">E</span>ventora</span>
+        <p>A portfolio backend development internship project.</p>
+      </div>
+      <div class="footer-copyright">
+        &copy; 2026 Eventora Inc. All rights reserved. Built with Node.js, MySQL, and Custom CSS.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
